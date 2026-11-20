@@ -92,6 +92,8 @@
           examScores: p.examScores || {},
           quizScores: p.quizScores || {},
           examDrafts: p.examDrafts || {},
+          daily: p.daily && typeof p.daily === "object" ? p.daily : {},
+          bestStreak: Number(p.bestStreak) || 0,
         };
       }
     } catch (_) {
@@ -103,6 +105,8 @@
       examScores: {},
       quizScores: {},
       examDrafts: {},
+      daily: {},
+      bestStreak: 0,
     };
   }
 
@@ -116,7 +120,14 @@
       examScores: { ...(remoteP.examScores || {}) },
       quizScores: { ...(remoteP.quizScores || {}) },
       examDrafts: { ...(remoteP.examDrafts || {}), ...(localP.examDrafts || {}) },
+      daily: { ...(remoteP.daily || {}) },
+      bestStreak: Math.max(Number(remoteP.bestStreak) || 0, Number(localP.bestStreak) || 0),
     };
+    // Study seconds per day: the same day may have been studied on two devices
+    // before syncing — keep the larger count rather than double-counting.
+    for (const [k, v] of Object.entries(localP.daily || {})) {
+      merged.daily[k] = Math.max(Number(merged.daily[k] || 0), Number(v || 0));
+    }
     for (const [k, v] of Object.entries(localP.examScores || {})) {
       merged.examScores[k] = Math.max(Number(merged.examScores[k] || 0), Number(v || 0));
     }
@@ -143,6 +154,252 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     updateOverallBar();
     scheduleServerProgressSync();
+  }
+
+  /* ==================== Daily study minutes & streak ==================== */
+  // Counts only *active* study time: the tab is visible and the learner has
+  // touched/typed in the last 90s, or audio / a recording / a dialogue is
+  // playing. Seconds are kept per local day in progress.daily ("YYYY-MM-DD"),
+  // and a day counts toward the streak once it reaches the daily goal.
+
+  const DAILY_GOAL_MIN = Math.max(1, Number(PWA_CFG.daily_goal_min) || 10);
+  const STUDY_TICK_SEC = 5;
+  const STUDY_IDLE_MS = 90 * 1000;
+  const STUDY_FLUSH_MS = 60 * 1000;
+  const DAILY_KEEP_DAYS = 400;
+  const WEEKDAY_SHORT = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+
+  let lastActivityMs = Date.now();
+  let pendingStudySec = 0;
+  let pendingStudyDay = "";
+  let lastStudyFlushMs = Date.now();
+
+  function dayKey(d = new Date()) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function dateFromKey(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d, 12); // noon: immune to DST edges
+  }
+
+  function shiftDay(key, delta) {
+    const d = dateFromKey(key);
+    d.setDate(d.getDate() + delta);
+    return dayKey(d);
+  }
+
+  function getDaySeconds(key) {
+    const daily = state.progress.daily || {};
+    let sec = Number(daily[key] || 0);
+    if (key === pendingStudyDay) sec += pendingStudySec;
+    return sec;
+  }
+
+  function computeStreak() {
+    const goalSec = DAILY_GOAL_MIN * 60;
+    const today = dayKey();
+    const met = (k) => getDaySeconds(k) >= goalSec;
+    const todayMet = met(today);
+    // Today not done yet doesn't break the chain — it is still "at risk".
+    let k = todayMet ? today : shiftDay(today, -1);
+    let current = 0;
+    while (met(k) && current < 5000) {
+      current++;
+      k = shiftDay(k, -1);
+    }
+    const best = Math.max(Number(state.progress.bestStreak) || 0, current);
+    return { current, best, todayMet, todaySec: getDaySeconds(today), goalSec };
+  }
+
+  function isStudyingNow() {
+    if (document.hidden) return false;
+    if (activeRec) return true;
+    if (currentAudio && !currentAudio.paused) return true;
+    if (state.dialoguePlaying) return true;
+    if ("speechSynthesis" in window && window.speechSynthesis.speaking) return true;
+    return Date.now() - lastActivityMs < STUDY_IDLE_MS;
+  }
+
+  function flushStudyTime() {
+    if (!pendingStudySec || !pendingStudyDay) return;
+    if (!state.progress.daily) state.progress.daily = {};
+    const daily = state.progress.daily;
+    daily[pendingStudyDay] = Number(daily[pendingStudyDay] || 0) + pendingStudySec;
+    pendingStudySec = 0;
+    lastStudyFlushMs = Date.now();
+
+    const oldest = shiftDay(dayKey(), -DAILY_KEEP_DAYS);
+    for (const k of Object.keys(daily)) if (k < oldest) delete daily[k];
+    state.progress.bestStreak = computeStreak().best;
+    saveProgress();
+  }
+
+  function studyTick() {
+    const today = dayKey();
+    if (pendingStudyDay && pendingStudyDay !== today) flushStudyTime(); // midnight rollover
+    if (!isStudyingNow()) return;
+
+    const before = computeStreak();
+    pendingStudyDay = today;
+    pendingStudySec += STUDY_TICK_SEC;
+    const after = computeStreak();
+
+    if (!before.todayMet && after.todayMet) {
+      flushStudyTime();
+      celebrateDailyGoal(after);
+    } else if (Date.now() - lastStudyFlushMs >= STUDY_FLUSH_MS) {
+      flushStudyTime();
+    } else {
+      renderStudyStats();
+    }
+  }
+
+  function celebrateDailyGoal(st) {
+    playTing();
+    launchConfetti();
+    showStudyToast(
+      `🔥 Hoàn thành ${DAILY_GOAL_MIN} phút hôm nay!`,
+      st.current > 1 ? `Chuỗi ${st.current} ngày liên tiếp — giữ lửa ngày mai nhé!` : "Ngày đầu tiên của chuỗi — mai quay lại học tiếp nhé!"
+    );
+  }
+
+  function showStudyToast(title, sub) {
+    const old = document.getElementById("studyToast");
+    if (old) old.remove();
+    const el = document.createElement("div");
+    el.id = "studyToast";
+    el.className = "study-toast";
+    el.setAttribute("role", "status");
+    el.innerHTML = `<b>${escapeHtml(title)}</b><small>${escapeHtml(sub)}</small>`;
+    el.onclick = () => el.remove();
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5200);
+  }
+
+  function formatStudyMinutes(sec) {
+    return Math.floor(sec / 60);
+  }
+
+  function renderStudyStats() {
+    const st = computeStreak();
+    const todayMin = formatStudyMinutes(st.todaySec);
+    const pct = Math.min(100, Math.round((st.todaySec / st.goalSec) * 100));
+
+    const box = document.getElementById("studyStreakBox");
+    if (box) {
+      box.classList.toggle("is-met", st.todayMet);
+      box.querySelector("[data-streak-count]").textContent = st.current;
+      box.querySelector("[data-streak-best]").textContent = `Kỷ lục ${st.best}`;
+      box.querySelector("[data-today-min]").textContent = `${todayMin}/${DAILY_GOAL_MIN} phút`;
+      box.querySelector("[data-today-fill]").style.width = `${pct}%`;
+
+      const leftMin = Math.max(1, Math.ceil((st.goalSec - st.todaySec) / 60));
+      box.querySelector("[data-streak-msg]").textContent = st.todayMet
+        ? "✅ Đã giữ chuỗi hôm nay — tuyệt vời!"
+        : st.current > 0
+        ? `Học thêm ${leftMin} phút để giữ chuỗi ${st.current} ngày`
+        : `Học ${leftMin} phút để bắt đầu chuỗi mới`;
+
+      const today = dayKey();
+      let weekHtml = "";
+      for (let i = 6; i >= 0; i--) {
+        const k = shiftDay(today, -i);
+        const sec = getDaySeconds(k);
+        const cls = sec >= st.goalSec ? "met" : sec > 0 ? "partial" : "";
+        const label = WEEKDAY_SHORT[dateFromKey(k).getDay()];
+        weekHtml += `<span class="streak-day ${cls} ${i === 0 ? "today" : ""}" title="${k}: ${formatStudyMinutes(sec)} phút"><i>${sec >= st.goalSec ? "🔥" : ""}</i>${label}</span>`;
+      }
+      box.querySelector("[data-streak-week]").innerHTML = weekHtml;
+    }
+
+    const chip = document.getElementById("topbarStreak");
+    if (chip) {
+      chip.classList.toggle("is-met", st.todayMet);
+      chip.innerHTML = `<span class="streak-chip-flame">🔥</span>${st.current}<span class="streak-chip-sep">·</span>${todayMin}/${DAILY_GOAL_MIN}′`;
+      chip.title = `Chuỗi ${st.current} ngày · Hôm nay ${todayMin}/${DAILY_GOAL_MIN} phút`;
+      chip.setAttribute("aria-label", chip.title);
+    }
+  }
+
+  function initStudyTracker() {
+    const markActive = () => {
+      lastActivityMs = Date.now();
+    };
+    ["pointerdown", "keydown", "touchstart", "wheel"].forEach((ev) =>
+      document.addEventListener(ev, markActive, { passive: true, capture: true })
+    );
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) flushStudyTime();
+      else markActive();
+    });
+    window.addEventListener("pagehide", flushStudyTime);
+    setInterval(studyTick, STUDY_TICK_SEC * 1000);
+    renderStudyStats();
+  }
+
+  /* ==================== Feedback sounds (Web Audio, no files) ==================== */
+
+  const SOUND_KEY = `${THEME_KEY}_sound`;
+  let feedbackSoundOn = localStorage.getItem(SOUND_KEY) !== "off";
+
+  // Bright bell "ting" for a pass.
+  function playTing() {
+    const actx = feedbackSoundOn && getAudioContext();
+    if (!actx) return;
+    const t = actx.currentTime + 0.02;
+    const out = actx.createGain();
+    out.gain.value = 0.32;
+    out.connect(actx.destination);
+    [
+      [1568, 1, 1.3],
+      [3136, 0.32, 0.8],
+      [4704, 0.12, 0.45],
+    ].forEach(([freq, amp, len]) => {
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(amp, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      osc.connect(g).connect(out);
+      osc.start(t);
+      osc.stop(t + len + 0.05);
+    });
+  }
+
+  // Soft hummed "ừm" (closed-mouth, falling pitch) for a not-yet-pass.
+  function playUm() {
+    const actx = feedbackSoundOn && getAudioContext();
+    if (!actx) return;
+    const t = actx.currentTime + 0.02;
+    const dur = 0.55;
+    const osc = actx.createOscillator();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(175, t);
+    osc.frequency.linearRampToValueAtTime(160, t + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(118, t + dur);
+
+    const nasal = actx.createBiquadFilter(); // "m" — energy only in the low band
+    nasal.type = "lowpass";
+    nasal.frequency.value = 420;
+    nasal.Q.value = 2.5;
+    const body = actx.createBiquadFilter();
+    body.type = "peaking";
+    body.frequency.value = 250;
+    body.gain.value = 8;
+
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.5, t + 0.07);
+    g.gain.setValueAtTime(0.5, t + dur - 0.2);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    osc.connect(nasal).connect(body).connect(g).connect(actx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
   }
 
   function escapeHtml(str) {
@@ -1086,11 +1343,16 @@
       btn.onclick = startRecording;
     });
 
-    // Celebrate a pass once per recording
+    // Verdict feedback once per recording: "ting" + confetti on a pass, a soft "ừm" otherwise
     const saved = recordings.get(recId);
-    if (saved && saved.assessment && !saved.assessment.failed && saved.assessment.overall >= PASS_SCORE && !saved.celebrated) {
-      saved.celebrated = true;
-      launchConfetti();
+    if (saved && saved.assessment && !saved.feedbackPlayed) {
+      saved.feedbackPlayed = true;
+      if (!saved.assessment.failed && saved.assessment.overall >= PASS_SCORE) {
+        playTing();
+        launchConfetti();
+      } else {
+        playUm();
+      }
     }
 
     const meBtn = container.querySelector(`[data-cp-me="${recId}"]`);
@@ -1300,6 +1562,7 @@
     document.getElementById("overallProgressBar").style.width = `${pct}%`;
     document.getElementById("overallUnitsText").textContent = `${doneCount}/${totalUnits} mục xong`;
     document.getElementById("overallCardsText").textContent = `${cardCount} thẻ thuộc`;
+    renderStudyStats();
   }
 
   function renderSidebar() {
@@ -3349,6 +3612,29 @@
       document.documentElement.setAttribute("data-theme", state.theme);
     };
 
+    const soundBtn = document.getElementById("btnToggleSound");
+    if (soundBtn) {
+      const paintSound = () => {
+        soundBtn.textContent = feedbackSoundOn ? "🔔 Âm báo: Bật" : "🔕 Âm báo: Tắt";
+      };
+      paintSound();
+      soundBtn.onclick = () => {
+        feedbackSoundOn = !feedbackSoundOn;
+        localStorage.setItem(SOUND_KEY, feedbackSoundOn ? "on" : "off");
+        paintSound();
+        if (feedbackSoundOn) playTing();
+      };
+    }
+
+    const streakChip = document.getElementById("topbarStreak");
+    if (streakChip) {
+      streakChip.onclick = () => {
+        const menuBtn = document.getElementById("btnMobileMenu");
+        if (menuBtn && menuBtn.offsetParent !== null) sidebarEl.classList.add("open");
+        sidebarEl.scrollTop = 0; // the streak box sits at the top of the sidebar
+      };
+    }
+
     document.getElementById("btnExportProgress").onclick = () => {
       const blob = new Blob([JSON.stringify(state.progress, null, 2)], {
         type: "application/json",
@@ -3437,5 +3723,6 @@
   bindGlobalEvents();
   registerPWA();
   renderApp();
+  initStudyTracker();
   initOnlineAuth();
 })();

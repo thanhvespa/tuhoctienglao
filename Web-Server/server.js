@@ -82,6 +82,18 @@ function sanitizeJson(val) {
   return out;
 }
 
+// Study seconds per local day: { "YYYY-MM-DD": seconds }. Drop anything else.
+function sanitizeStudyDaily(val) {
+  const out = {};
+  if (!val || typeof val !== "object" || Array.isArray(val)) return out;
+  for (const [k, v] of Object.entries(val)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+    const sec = Math.floor(Number(v));
+    if (Number.isFinite(sec) && sec > 0) out[k] = Math.min(sec, 86400);
+  }
+  return out;
+}
+
 function normalizeLicenseKey(raw) {
   return String(raw || "")
     .toUpperCase()
@@ -1589,6 +1601,8 @@ function createCourseApp(options = {}) {
             examScores: sanitizeJson(body.examScores || {}),
             quizScores: sanitizeJson(body.quizScores || {}),
             examDrafts: sanitizeJson(body.examDrafts || {}),
+            daily: sanitizeStudyDaily(body.daily),
+            bestStreak: Math.max(0, Math.min(100000, Math.floor(Number(body.bestStreak) || 0))),
             updated_at: new Date().toISOString(),
           };
           writeJsonAtomic(userProgPath, clean); // single atomic rename, no read-modify-write

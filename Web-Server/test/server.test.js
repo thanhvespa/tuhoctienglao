@@ -219,6 +219,29 @@ test("register, unlock curriculum, login, logout", async (t) => {
   assert.equal((await ctx.call("GET", "/api/curriculum", null, { cookie })).status, 401);
 });
 
+test("progress sync keeps daily study minutes and best streak, drops junk", async (t) => {
+  const ctx = await startApp(t);
+  const [key] = await ctx.issueKeys();
+  const { cookie } = await ctx.register("streak@example.test", key);
+  const put = await ctx.call(
+    "PUT",
+    "/api/progress",
+    {
+      completedUnits: { c01_b01: true },
+      daily: { "2026-11-19": 720, "2026-11-20": 95.7, "not-a-day": 50, "2026-11-18": -5, "2026-11-17": 999999 },
+      bestStreak: "7",
+      somethingElse: { x: 1 },
+    },
+    { cookie }
+  );
+  assert.equal(put.status, 200);
+  const got = await ctx.call("GET", "/api/progress", null, { cookie });
+  assert.equal(got.status, 200);
+  assert.deepEqual(got.json.progress.daily, { "2026-11-19": 720, "2026-11-20": 95, "2026-11-17": 86400 });
+  assert.equal(got.json.progress.bestStreak, 7);
+  assert.equal(got.json.progress.somethingElse, undefined);
+});
+
 test("register requires consent under Decree 13/2023/ND-CP", async (t) => {
   const ctx = await startApp(t);
   const [key] = await ctx.issueKeys();

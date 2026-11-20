@@ -27,6 +27,17 @@
           <span id="overallUnitsText">0/0 mục xong</span>
           <span id="overallCardsText">0 thẻ thuộc</span>
         </div>
+        <div class="streak-box" id="studyStreakBox">
+          <div class="streak-head">
+            <span class="streak-flame" aria-hidden="true">🔥</span>
+            <span class="streak-count"><b data-streak-count>0</b> ngày liên tiếp</span>
+            <small class="streak-best" data-streak-best>Kỷ lục 0</small>
+          </div>
+          <div class="streak-today"><span>Hôm nay</span><span data-today-min>0/10 phút</span></div>
+          <div class="streak-bar"><div class="streak-bar-fill" data-today-fill style="width:0%"></div></div>
+          <div class="streak-week" data-streak-week></div>
+          <div class="streak-msg" data-streak-msg></div>
+        </div>
       </div>
 
       <div class="nav-tools">
@@ -39,6 +50,7 @@
         <div class="nav-tools">
           <button class="btn btn-sm" id="btnShowPolicy" title="Điều khoản &amp; Chính sách bảo mật (Nghị định 13/2023/NĐ-CP)">📜 Chính sách</button>
           <button class="btn btn-sm" id="btnToggleTheme" title="Đổi giao diện Sáng / Tối">🌓 Sáng/Tối</button>
+          <button class="btn btn-sm" id="btnToggleSound" title="Bật/Tắt tiếng Ting khi ĐẠT và tiếng ừm khi chưa đạt">🔔 Âm báo: Bật</button>
           <button class="btn btn-sm" id="btnExportProgress" title="Xuất tiến trình học">💾 Lưu</button>
         </div>
         <div class="pwa-tools">
@@ -61,6 +73,7 @@
           <button class="btn btn-sm mobile-menu-btn" id="btnMobileMenu" title="Mục lục" aria-label="Mục lục">☰</button>
           <h2 class="lesson-title" id="activeTitle">Đang tải giáo trình...</h2>
           <span class="badge-tier hidden" id="topbarTierBadge"></span>
+          <button type="button" class="streak-chip" id="topbarStreak" aria-label="Chuỗi ngày học">🔥0</button>
         </div>
 
         <div class="topbar-controls">
