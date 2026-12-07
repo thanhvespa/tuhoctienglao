@@ -57,6 +57,7 @@
 - [ ] [C3-B1: Món ăn & đồ uống phổ biến](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-01-Mon-An-Do-Uong-Pho-Bien.md) *(Ngày A `[ ]` / Ngày B `[ ]`)*
 - [ ] [C3-B2: Gọi món & yêu cầu khẩu vị](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-02-Goi-Mon-Va-Yeu-Cau-Khau-Vi.md) *(Ngày A `[ ]` / Ngày B `[ ]`)*
 - [ ] [C3-B3: Khen ngon, tính tiền & xử lý tình huống](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-03-Khen-Ngon-Tinh-Tien-Va-Xu-Ly-Tinh-Huong.md) *(Ngày A `[ ]` / Ngày B `[ ]`)*
+- [ ] [C3-B4: Vào quán trà sữa, ăn vặt & chọn tại chỗ / mang về](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-04-Quan-Tra-Sua-An-Vat-Va-Mang-Ve.md) *(Ngày A `[ ]` / Ngày B `[ ]`)*
 - [ ] **[Kiểm tra Chương 3](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Kiem-Tra-Chuong-03.md)** — Điểm: `___/100`
 
 ### Chương 4: Di Chuyển, Hỏi Đường & Phương Tiện

@@ -82,6 +82,6 @@ Tập tự nói 4 câu nối tiếp: Vào quán xin menu → Gọi 2 món không
 ## Checklist Hoàn Thành Bài 3
 - [ ] Nhớ nằm lòng `ແຊບຫຼາຍ` (*xẹp lai*), `ຫ້ອງນ້ຳຢູ່ໃສ` (*hoọng nặm yù xảy*), `ເກັບເງິນແດ່` (*kếp ngơn đè*)
 - [ ] Gọi được thìa, đũa, giấy ăn, gói mang về
-- [ ] Sẵn sàng thi hết Chương 3!
+- [ ] Xử lý được tình huống thiếu hoặc nhầm món nhẹ nhàng
 
-> Quay lại: [Bài 2](Bai-02-Goi-Mon-Va-Yeu-Cau-Khau-Vi.md) | Tiếp theo: **[Làm Bài Kiểm Tra Chương 3](Kiem-Tra-Chuong-03.md)**
+> Quay lại: [Bài 2](Bai-02-Goi-Mon-Va-Yeu-Cau-Khau-Vi.md) | Tiếp theo: [Bài 4 – Vào quán trà sữa, ăn vặt & chọn tại chỗ / mang về](Bai-04-Quan-Tra-Sua-An-Vat-Va-Mang-Ve.md)

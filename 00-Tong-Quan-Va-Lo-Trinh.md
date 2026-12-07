@@ -4,7 +4,7 @@
 > - **Đối tượng:** Người Việt Nam chưa biết gì về tiếng Lào (Zero Beginner)
 > - **Trọng tâm:** **80% Nghe & Nói phản xạ** — Học nói được, nghe hiểu được ngay từ tuần đầu, **không ép học thuộc bảng chữ cái trước**
 > - **Thời lượng:** **30 – 60 phút mỗi ngày**
-> - **Quy mô:** **8 Chương** (27 bài học nhỏ + 8 bài kiểm tra cuối chương)
+> - **Quy mô:** **8 Chương** (28 bài học nhỏ + 8 bài kiểm tra cuối chương)
 > - **Mục tiêu đầu ra:** Giao tiếp tự tin các tình huống sinh tồn & đời sống hằng ngày bằng tiếng Lào (chào hỏi, số đếm–tiền Kíp–giờ giấc, ăn uống, đi xe–hỏi đường, mua sắm–mặc cả, gia đình–công việc, khách sạn–y tế–khẩn cấp, mở rộng câu & đọc biển hiệu cơ bản)
 
 ---
@@ -98,7 +98,7 @@ Trong mỗi bài học, mọi từ và câu đều có 3 lớp thông tin:
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | **Âm Thanh & Chào Hỏi Cơ Bản**<br>Phân biệt âm Lào, chào hỏi, xưng hô, giới thiệu bản thân | 4 bài + 1 Test | 9 ngày / 5 ngày | [Bài 1](Giao-Trinh/Chuong-01-Am-Thanh-Va-Chao-Hoi/Bai-01-He-Thong-Am-Lao-Cho-Nguoi-Viet.md) · [Test 1](Giao-Trinh/Chuong-01-Am-Thanh-Va-Chao-Hoi/Kiem-Tra-Chuong-01.md) |
 | **2** | **Số Đếm, Thời Gian & Tiền Bạc**<br>Đếm 0–1 triệu, tiền Kíp, hỏi giá, giờ giấc, thứ/ngày/tháng | 4 bài + 1 Test | 9 ngày / 5 ngày | [Bài 1](Giao-Trinh/Chuong-02-So-Dem-Thoi-Gian-Va-Tien-Bac/Bai-01-So-Dem-Tu-0-Den-100.md) · [Test 2](Giao-Trinh/Chuong-02-So-Dem-Thoi-Gian-Va-Tien-Bac/Kiem-Tra-Chuong-02.md) |
-| **3** | **Ẩm Thực, Gọi Món & Nhà Hàng**<br>Tên món Lào, gọi món, dặn không cay/không bột ngọt, tính tiền | 3 bài + 1 Test | 7 ngày / 4 ngày | [Bài 1](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-01-Mon-An-Do-Uong-Pho-Bien.md) · [Test 3](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Kiem-Tra-Chuong-03.md) |
+| **3** | **Ẩm Thực, Gọi Món & Nhà Hàng**<br>Tên món Lào, gọi món, dặn không cay/không bột ngọt, tính tiền, quán trà sữa & mang về | 4 bài + 1 Test | 9 ngày / 5 ngày | [Bài 1](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-01-Mon-An-Do-Uong-Pho-Bien.md) · [Test 3](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Kiem-Tra-Chuong-03.md) |
 | **4** | **Di Chuyển, Hỏi Đường & Phương Tiện**<br>Địa điểm, chỉ đường trái/phải/thẳng, đi tuk-tuk/taxi/tàu, mặc cả | 3 bài + 1 Test | 7 ngày / 4 ngày | [Bài 1](Giao-Trinh/Chuong-04-Di-Chuyen-Va-Hoi-Duong/Bai-01-Phuong-Tien-Va-Dia-Diem-Pho-Bien.md) · [Test 4](Giao-Trinh/Chuong-04-Di-Chuyen-Va-Hoi-Duong/Kiem-Tra-Chuong-04.md) |
 | **5** | **Mua Sắm & Giao Dịch Hằng Ngày**<br>Quần áo, màu sắc, kích cỡ, thử đồ, trả giá, thanh toán/đổi tiền | 3 bài + 1 Test | 7 ngày / 4 ngày | [Bài 1](Giao-Trinh/Chuong-05-Mua-Sam-Va-Giao-Dich-Hang-Ngay/Bai-01-Do-Dung-Quan-Ao-Mau-Sac-Kich-Co.md) · [Test 5](Giao-Trinh/Chuong-05-Mua-Sam-Va-Giao-Dich-Hang-Ngay/Kiem-Tra-Chuong-05.md) |
 | **6** | **Công Việc, Gia Đình & Sinh Hoạt**<br>Gia đình, nghề nghiệp, lịch trình một ngày, sở thích, thời tiết | 3 bài + 1 Test | 7 ngày / 4 ngày | [Bài 1](Giao-Trinh/Chuong-06-Cong-Viec-Gia-Dinh-Va-Sinh-Hoat/Bai-01-Gia-Dinh-Va-Nghe-Nghiep.md) · [Test 6](Giao-Trinh/Chuong-06-Cong-Viec-Gia-Dinh-Va-Sinh-Hoat/Kiem-Tra-Chuong-06.md) |
@@ -132,6 +132,7 @@ Trong mỗi bài học, mọi từ và câu đều có 3 lớp thông tin:
 - [Bài 1: Món ăn & đồ uống phổ biến tại Lào](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-01-Mon-An-Do-Uong-Pho-Bien.md)
 - [Bài 2: Gọi món & yêu cầu khẩu vị](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-02-Goi-Mon-Va-Yeu-Cau-Khau-Vi.md)
 - [Bài 3: Khen ngon, tính tiền & xử lý tình huống bàn ăn](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-03-Khen-Ngon-Tinh-Tien-Va-Xu-Ly-Tinh-Huong.md)
+- [Bài 4: Vào quán trà sữa, ăn vặt & chọn tại chỗ / mang về](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Bai-04-Quan-Tra-Sua-An-Vat-Va-Mang-Ve.md)
 - [Kiểm tra Chương 3](Giao-Trinh/Chuong-03-An-Uong-Va-Nha-Hang/Kiem-Tra-Chuong-03.md)
 
 ### Chương 4: Di Chuyển, Hỏi Đường & Phương Tiện
@@ -172,7 +173,7 @@ Trong mỗi bài học, mọi từ và câu đều có 3 lớp thông tin:
 Ngoài đọc trực tiếp bằng Markdown, toàn bộ giáo trình đã được đóng gói sẵn thành **hệ sinh thái 4 thành phần** (tất cả cấu hình tập trung trong [course.config.json](course.config.json)):
 
 1. **Ứng Dụng PWA Tương Tác (`Slide-Tuong-Tac/`):** [Slide-Tuong-Tac/index.html](Slide-Tuong-Tac/index.html)
-   - Trình chiếu slide 27 bài học, luyện **phản xạ 3 giây**, **tự ghi âm (`MediaRecorder`)** so sánh trực tiếp với giọng mẫu, hội thoại Shadowing đóng vai, **Quiz tự chấm điểm** và **Kiểm tra 8 chương tự chấm Phần A + lưu điểm**, hỗ trợ cài thành app & lưu Audio Offline (`sw.js`).
+   - Trình chiếu slide 28 bài học, luyện **phản xạ 3 giây**, **tự ghi âm (`MediaRecorder`)** so sánh trực tiếp với giọng mẫu, hội thoại Shadowing đóng vai, **Quiz tự chấm điểm** và **Kiểm tra 8 chương tự chấm Phần A + lưu điểm**, hỗ trợ cài thành app & lưu Audio Offline (`sw.js`).
 2. **Sách Điện Tử EPUB (Nhúng Font Hợp Pháp SIL OFL):** [Ebook/Tu-Hoc-Nghe-Noi-Tieng-Lao.epub](Ebook/Tu-Hoc-Nghe-Noi-Tieng-Lao.epub)
    - Tạo bởi [tools/build_epub.py](tools/build_epub.py), nhúng bộ font mở **Noto Sans Lao** (`assets/fonts/OFL.txt`) hiển thị chuẩn trên Kindle & Apple Books.
 3. **Gói Import Google NotebookLM & Gamma Slide:** [Export-NotebookLM-Gamma/README-Huong-Dan-Import.md](Export-NotebookLM-Gamma/README-Huong-Dan-Import.md)

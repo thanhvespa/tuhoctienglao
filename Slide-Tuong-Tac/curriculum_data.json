@@ -37,10 +37,10 @@
     "practice_hint": "Đọc từng tình huống bên dưới, đếm thầm 1 - 2 - 3 rồi nói thật to. Chú ý phát âm rõ âm bật hơi p'h, kh, th và thanh điệu.",
     "stats": {
       "chapters": 8,
-      "lessons": 27,
-      "vocab": 424,
-      "sentences": 158,
-      "dialogues": 136,
+      "lessons": 28,
+      "vocab": 439,
+      "sentences": 166,
+      "dialogues": 143,
       "tests": 8
     }
   },
@@ -3478,6 +3478,296 @@
             "[Bài tập A: Phản xạ 3 giây] \"Xin lỗi, cho hỏi nhà vệ sinh ở đâu ạ?\"",
             "[Bài tập A: Phản xạ 3 giây] \"Món này ngon tuyệt! Tính tiền giùm tôi nhé.\"",
             "[Bài tập A: Phản xạ 3 giây] \"Xin lỗi, món này tôi không có gọi.\""
+          ]
+        },
+        {
+          "id": "c03_b04",
+          "number": 4,
+          "filename": "Bai-04-Quan-Tra-Sua-An-Vat-Va-Mang-Ve.md",
+          "title": "Chương 3 – Bài 4: Vào Quán Trà Sữa, Ăn Vặt & Chọn Tại Chỗ / Mang Về",
+          "tips": [
+            "Đi dạo ở Viêng Chăn hay Luang Prabang, bạn sẽ gặp rất nhiều quán trà sữa, cà phê và xe đẩy đồ ăn vặt. Khác với quán cơm gọi tại bàn, ở quán trà sữa bạn thường *đứng gọi tại quầy (khau-tơ)* và nhân viên sẽ luôn hỏi 3 câu quen thuộc:",
+            "1. Chọn cỡ ly: ຈອກນ້ອຍ, ຈອກກາງ, ຫຼື ຈອກໃຫຍ່? (Chọk nọi, chọk kang, lư chọk nhày? = Ly nhỏ, ly vừa, hay ly lớn?)",
+            "2. Chọn độ ngọt / đá: ຫວານທຳມະດາບໍ່? (Vản thăm-ma-đa bò? = Ngọt bình thường nhé?)",
+            "3. Tại chỗ hay mang về: *ກິນຢູ່ນີ້ ຫຼື ເອົາກັບບ້ານ? (Kin yù nị lư au kắp bạn?) — Chỉ cần nhớ ຢູ່ນີ້ (yù nị = ở đây) và ກັບບ້ານ (kắp bạn = mang về nhà)* là xử lý gọn!"
+          ],
+          "vocab": [
+            {
+              "target": "ຊານົມ",
+              "tts_target": "ຊານົມ",
+              "phonetic": "xa nôm",
+              "vietnamese": "Trà sữa",
+              "note": "ນົມ = sữa",
+              "audio_id": "c03_b04_v01",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ໄຂ່ມຸກ",
+              "tts_target": "ໄຂ່ມຸກ",
+              "phonetic": "khày mục",
+              "vietnamese": "Trân châu",
+              "note": "Trà sữa trân châu = ຊານົມໄຂ່ມຸກ",
+              "audio_id": "c03_b04_v02",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ຊາຂຽວ",
+              "tts_target": "ຊາຂຽວ",
+              "phonetic": "xa khiểu",
+              "vietnamese": "Trà xanh",
+              "note": "",
+              "audio_id": "c03_b04_v03",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ຊາໝາກນາວ",
+              "tts_target": "ຊາໝາກນາວ",
+              "phonetic": "xa mặc nao",
+              "vietnamese": "Trà chanh",
+              "note": "ໝາກນາວ = chanh",
+              "audio_id": "c03_b04_v04",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ນ້ຳປັ່ນ",
+              "tts_target": "ນ້ຳປັ່ນ",
+              "phonetic": "nặm pằn",
+              "vietnamese": "Sinh tố / Đá xay",
+              "note": "ປັ່ນ = xay (p không bật hơi)",
+              "audio_id": "c03_b04_v05",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ຂອງກິນຫຼິ້ນ",
+              "tts_target": "ຂອງກິນຫຼິ້ນ",
+              "phonetic": "khoỏng kin lịn",
+              "vietnamese": "Đồ ăn vặt",
+              "note": "Nghĩa đen: \"đồ ăn chơi\"",
+              "audio_id": "c03_b04_v06",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ເຂົ້າຈີ່",
+              "tts_target": "ເຂົ້າຈີ່",
+              "phonetic": "khạo chì",
+              "vietnamese": "Bánh mì (ổ)",
+              "note": "",
+              "audio_id": "c03_b04_v07",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ເຂົ້າໜົມ",
+              "tts_target": "ເຂົ້າໜົມ",
+              "phonetic": "khạo nổm",
+              "vietnamese": "Bánh ngọt / Bánh kẹo",
+              "note": "",
+              "audio_id": "c03_b04_v08",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ລູກຊີ້ນປີ້ງ / ທອດ",
+              "tts_target": "ລູກຊີ້ນປີ້ງ ... ທອດ",
+              "phonetic": "lục xịn pịnh / thọt",
+              "vietnamese": "Viên chiên / Xiên nướng",
+              "note": "ປີ້ງ = nướng, ທອດ = chiên",
+              "audio_id": "c03_b04_v09",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ມັນຝຣັ່ງທອດ",
+              "tts_target": "ມັນຝຣັ່ງທອດ",
+              "phonetic": "măn fa-rằng thọt",
+              "vietnamese": "Khoai tây chiên",
+              "note": "",
+              "audio_id": "c03_b04_v10",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ຈອກນ້ອຍ / ກາງ / ໃຫຍ່",
+              "tts_target": "ຈອກນ້ອຍ ... ກາງ ... ໃຫຍ່",
+              "phonetic": "chọk nọi / kang / nhày",
+              "vietnamese": "Ly nhỏ / Vừa / Lớn",
+              "note": "ຈອກ = ly/cốc",
+              "audio_id": "c03_b04_v11",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ຫວານທຳມະດາ / ຫວານໜ້ອຍ",
+              "tts_target": "ຫວານທຳມະດາ ... ຫວານໜ້ອຍ",
+              "phonetic": "vản thăm-ma-đa / vản nọi",
+              "vietnamese": "Ngọt bình thường / Ít ngọt",
+              "note": "Không đường = ບໍ່ຫວານ (bò vản)",
+              "audio_id": "c03_b04_v12",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ເພີ່ມ / ໃສ່ຕື່ມ",
+              "tts_target": "ເພີ່ມ ... ໃສ່ຕື່ມ",
+              "phonetic": "p'hơm / sày từm",
+              "vietnamese": "Thêm (topping)",
+              "note": "p'h bật hơi mạnh!",
+              "audio_id": "c03_b04_v13",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ກິນຢູ່ນີ້",
+              "tts_target": "ກິນຢູ່ນີ້",
+              "phonetic": "kin yù nị",
+              "vietnamese": "Ăn / Uống tại chỗ",
+              "note": "Hoặc ນັ່ງກິນຢູ່ນີ້ (nằng kin yù nị)",
+              "audio_id": "c03_b04_v14",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            },
+            {
+              "target": "ເອົາກັບບ້ານ / ຫໍ່ກັບ",
+              "tts_target": "ເອົາກັບບ້ານ ... ຫໍ່ກັບ",
+              "phonetic": "au kắp bạn / hò kắp",
+              "vietnamese": "Mang về",
+              "note": "ຖົງ (thổng) = túi/bịch; ທໍ່ດູດ (thò đụt) = ống hút",
+              "audio_id": "c03_b04_v15",
+              "section": "2. Từ Vựng Trà Sữa, Ăn Vặt & Mang Về (15 Từ)"
+            }
+          ],
+          "sentences": [
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ຂໍເອົາຊານົມໄຂ່ມຸກ ຈອກໃຫຍ່ ໜຶ່ງຈອກ.",
+              "tts_target": "ຂໍເອົາຊານົມໄຂ່ມຸກ ຈອກໃຫຍ່ ໜຶ່ງຈອກ.",
+              "phonetic": "Khỏ au xa nôm khày mục chọk nhày nừng chọk.",
+              "vietnamese": "Cho lấy 1 ly trà sữa trân châu size lớn.",
+              "audio_id": "c03_b04_s01"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ເອົາຊາຂຽວນົມ ຈອກກາງ, ເພີ່ມໄຂ່ມຸກແດ່.",
+              "tts_target": "ເອົາຊາຂຽວນົມ ຈອກກາງ, ເພີ່ມໄຂ່ມຸກແດ່.",
+              "phonetic": "Au xa khiểu nôm chọk kang, p'hơm khày mục đè.",
+              "vietnamese": "Lấy 1 ly trà xanh sữa size vừa, thêm trân châu nhé.",
+              "audio_id": "c03_b04_s02"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ມີນ້ຳໝາກມ່ວງປັ່ນບໍ່?",
+              "tts_target": "ມີນ້ຳໝາກມ່ວງປັ່ນບໍ່?",
+              "phonetic": "Mi nặm mặc muồng pằn bò?",
+              "vietnamese": "Có sinh tố xoài không? — ໝາກມ່ວງ = xoài",
+              "audio_id": "c03_b04_s03"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ເອົາຫວານໜ້ອຍ, ນ້ຳກ້ອນໜ້ອຍເດີ້.",
+              "tts_target": "ເອົາຫວານໜ້ອຍ, ນ້ຳກ້ອນໜ້ອຍເດີ້.",
+              "phonetic": "Au vản nọi, nặm kọn nọi đơ.",
+              "vietnamese": "Lấy ít ngọt, ít đá nha.",
+              "audio_id": "c03_b04_s04"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ຊາໝາກນາວ ບໍ່ຫວານ, ບໍ່ໃສ່ນ້ຳກ້ອນ.",
+              "tts_target": "ຊາໝາກນາວ ບໍ່ຫວານ, ບໍ່ໃສ່ນ້ຳກ້ອນ.",
+              "phonetic": "Xa mặc nao bò vản, bò sày nặm kọn.",
+              "vietnamese": "Trà chanh không đường, không bỏ đá.",
+              "audio_id": "c03_b04_s05"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ຂໍເອົາມັນຝຣັ່ງທອດ ໜຶ່ງຊຸດ, ກັບ ລູກຊີ້ນປີ້ງ ສອງໄມ້.",
+              "tts_target": "ຂໍເອົາມັນຝຣັ່ງທອດ ໜຶ່ງຊຸດ, ກັບ ລູກຊີ້ນປີ້ງ ສອງໄມ້.",
+              "phonetic": "Khỏ au măn fa-rằng thọt nừng xút, kắp lục xịn pịnh xỏng mạy.",
+              "vietnamese": "Cho 1 phần khoai tây chiên, với 2 xiên bò/cá viên nướng — ຊຸດ = phần/combo, ໄມ້ = xiên/que.",
+              "audio_id": "c03_b04_s06"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ກິນຢູ່ນີ້ເຈົ້າ.",
+              "tts_target": "ກິນຢູ່ນີ້ເຈົ້າ.",
+              "phonetic": "Kin yù nị chạu.",
+              "vietnamese": "Ăn/uống tại chỗ ạ.",
+              "audio_id": "c03_b04_s07"
+            },
+            {
+              "context": "3. Mẫu Câu Xương Sống Khi Đặt Đồ Uống & Đồ Ăn Vặt",
+              "target": "ເອົາກັບບ້ານເດີ້, ຂໍຖົງກັບທໍ່ດູດແດ່.",
+              "tts_target": "ເອົາກັບບ້ານເດີ້, ຂໍຖົງກັບທໍ່ດູດແດ່.",
+              "phonetic": "Au kắp bạn đơ, khỏ thổng kắp thò đụt đè.",
+              "vietnamese": "Mang về nha, cho xin túi với ống hút nhé.",
+              "audio_id": "c03_b04_s08"
+            }
+          ],
+          "dialogue": {
+            "context": "Vào quán trà sữa và đồ ăn vặt gọi món mang về.",
+            "lines": [
+              {
+                "role": "Nhân viên",
+                "gender": "male",
+                "target": "ສະບາຍດີເຈົ້າ, ຮັບຫຍັງດີເຈົ້າ?",
+                "tts_target": "ສະບາຍດີເຈົ້າ, ຮັບຫຍັງດີເຈົ້າ?",
+                "phonetic": "Xa-bai-đi chạu, hắp nhẳng đi chạu?",
+                "vietnamese": "Xin chào ạ, anh/chị dùng gì ạ?",
+                "audio_id": "c03_b04_d01"
+              },
+              {
+                "role": "Khách",
+                "gender": "male",
+                "target": "ຂໍເອົາຊານົມໄຂ່ມຸກໜຶ່ງຈອກ, ກັບ ມັນຝຣັ່ງທອດໜຶ່ງຊຸດ.",
+                "tts_target": "ຂໍເອົາຊານົມໄຂ່ມຸກໜຶ່ງຈອກ, ກັບ ມັນຝຣັ່ງທອດໜຶ່ງຊຸດ.",
+                "phonetic": "Khỏ au xa nôm khày mục nừng chọk, kắp măn fa-rằng thọt nừng xút.",
+                "vietnamese": "Cho lấy 1 ly trà sữa trân châu, với 1 phần khoai tây chiên.",
+                "audio_id": "c03_b04_d02"
+              },
+              {
+                "role": "Nhân viên",
+                "gender": "male",
+                "target": "ເອົາຈອກກາງ ຫຼື ຈອກໃຫຍ່ເຈົ້າ? ຫວານທຳມະດາບໍ່?",
+                "tts_target": "ເອົາຈອກກາງ ຫຼື ຈອກໃຫຍ່ເຈົ້າ? ຫວານທຳມະດາບໍ່?",
+                "phonetic": "Au chọk kang lư chọk nhày chạu? Vản thăm-ma-đa bò?",
+                "vietnamese": "Lấy ly vừa hay ly lớn ạ? Ngọt bình thường nhé?",
+                "audio_id": "c03_b04_d03"
+              },
+              {
+                "role": "Khách",
+                "gender": "male",
+                "target": "ເອົາຈອກກາງ, ຫວານໜ້ອຍ, ນ້ຳກ້ອນໜ້ອຍເດີ້.",
+                "tts_target": "ເອົາຈອກກາງ, ຫວານໜ້ອຍ, ນ້ຳກ້ອນໜ້ອຍເດີ້.",
+                "phonetic": "Au chọk kang, vản nọi, nặm kọn nọi đơ.",
+                "vietnamese": "Lấy ly vừa, ít ngọt, ít đá nha.",
+                "audio_id": "c03_b04_d04"
+              },
+              {
+                "role": "Nhân viên",
+                "gender": "male",
+                "target": "ໂດຍ. ກິນຢູ່ນີ້ ຫຼື ເອົາກັບບ້ານເຈົ້າ?",
+                "tts_target": "ໂດຍ. ກິນຢູ່ນີ້ ຫຼື ເອົາກັບບ້ານເຈົ້າ?",
+                "phonetic": "Đôi. Kin yù nị lư au kắp bạn chạu?",
+                "vietnamese": "Dạ. Dùng tại chỗ hay mang về ạ?",
+                "audio_id": "c03_b04_d05"
+              },
+              {
+                "role": "Khách",
+                "gender": "male",
+                "target": "ເອົາກັບບ້ານ. ຂໍທໍ່ດູດສອງອັນແດ່. ທັງໝົດເທົ່າໃດ?",
+                "tts_target": "ເອົາກັບບ້ານ. ຂໍທໍ່ດູດສອງອັນແດ່. ທັງໝົດເທົ່າໃດ?",
+                "phonetic": "Au kắp bạn. Khỏ thò đụt xỏng ăn đè. Thăng mốt thào đay?",
+                "vietnamese": "Mang về. Cho xin 2 cái ống hút nhé. Tổng cộng bao nhiêu?",
+                "audio_id": "c03_b04_d06"
+              },
+              {
+                "role": "Nhân viên",
+                "gender": "male",
+                "target": "ທັງໝົດສີ່ສິບຫ້າພັນກີບເຈົ້າ. ລໍຖ້າບຶດໜຶ່ງເດີ້!",
+                "tts_target": "ທັງໝົດສີ່ສິບຫ້າພັນກີບເຈົ້າ. ລໍຖ້າບຶດໜຶ່ງເດີ້!",
+                "phonetic": "Thăng mốt xì síp hạ p'hăn kíp chạu. Lo thạ bứt nừng đơ!",
+                "vietnamese": "Tổng cộng 45 nghìn Kíp ạ. Đợi một lát nhé!",
+                "audio_id": "c03_b04_d07"
+              }
+            ]
+          },
+          "practice": [
+            "[Bài tập A: Phản xạ 3 giây tại quầy] \"Cho 1 ly trà xanh size lớn, ít ngọt, không đá.\"",
+            "[Bài tập A: Phản xạ 3 giây tại quầy] \"Có sinh tố xoài không? Thêm trân châu nhé.\"",
+            "[Bài tập A: Phản xạ 3 giây tại quầy] \"Cho 2 xiên viên nướng với 1 bánh mì.\"",
+            "[Bài tập A: Phản xạ 3 giây tại quầy] \"Ăn tại chỗ ạ.\"",
+            "[Bài tập A: Phản xạ 3 giây tại quầy] \"Mang về nhà, cho xin cái túi nhé.\""
           ]
         }
       ],
